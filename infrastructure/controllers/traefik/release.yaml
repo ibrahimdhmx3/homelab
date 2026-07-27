@@ -34,4 +34,22 @@ spec:
       dashboard:
         enabled: true
     ports:
-      web: {}
+      web:
+        port: 8000
+        expose:
+          default: true
+        exposedPort: 80
+        redirectTo:
+          name: websecure
+      websecure:
+        port: 8443
+        expose:
+          default: true
+        exposedPort: 443
+        tls:
+          enabled: true
+    providers:
+      kubernetesIngress:
+        publishedService:
+          enabled: true
+          pathOverride: traefik/traefik
